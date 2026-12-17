@@ -5,6 +5,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DemoBanner from '../components/DemoBanner.astro';
+import OrderBar from '../components/OrderBar.astro';
 
 interface Props {
   title?: string;
@@ -33,7 +34,7 @@ const { title, description, image } = Astro.props;
       <slot />
     </main>
     <Footer />
-    <slot name="after" />
+    <OrderBar />
 
     <script>
       // Fade elements marked data-reveal in as they scroll into view.

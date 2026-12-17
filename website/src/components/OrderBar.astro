@@ -1,0 +1,99 @@
+---
+// Fixed bar at the bottom of the screen on phones: calling or ordering is always one tap away.
+// It hides while any element marked data-hides-callbar (e.g. the hero buttons) is on screen,
+// so the same buttons never show twice. In phase 2 this bar becomes the shopping cart.
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+---
+<div class="orderbar" data-orderbar>
+  <a class="orderbar__btn orderbar__btn--call" href={site.telHref}>
+    <Icon name="phone" size={20} /> Ring
+  </a>
+  <a class="orderbar__btn orderbar__btn--order" href="/bestill/">
+    <Icon name="bag" size={20} /> Bestill mat
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-orderbar]');
+  const targets = document.querySelectorAll('[data-hides-callbar]');
+
+  if (bar) {
+    const visible = new Set<Element>();
+    const update = () => {
+      const show = visible.size === 0;
+      bar.dataset.visible = String(show);
+      bar.inert = !show;
+    };
+
+    if (targets.length === 0) {
+      update();
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        update();
+      });
+      targets.forEach((el) => observer.observe(el));
+    }
+  }
+</script>
+
+<style>
+  .orderbar {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .orderbar {
+      position: fixed;
+      inset: auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--c-ink);
+      box-shadow: 0 12px 32px rgb(22 20 18 / 0.3);
+      transition:
+        transform 0.3s var(--ease),
+        opacity 0.3s var(--ease),
+        visibility 0s linear 0s;
+    }
+
+    /* Hidden while the page's own buttons are visible, and before the script runs on pages that have them */
+    .orderbar[data-visible='false'],
+    :global(body:has([data-hides-callbar])) .orderbar:not([data-visible]) {
+      transform: translateY(140%);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        transform 0.3s var(--ease),
+        opacity 0.3s var(--ease),
+        visibility 0s linear 0.3s;
+    }
+
+    .orderbar__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      border-radius: 999px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .orderbar__btn--call {
+      color: #fff;
+    }
+
+    .orderbar__btn--order {
+      background: var(--c-green);
+      color: var(--c-ink);
+    }
+  }
+</style>
