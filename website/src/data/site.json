@@ -15,9 +15,16 @@
     "city": "Mathopen",
     "municipality": "Bergen",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mathopen+Pizzeria+Skareveien+10+5174+Mathopen",
-    "geo": { "lat": 60.3236, "lng": 5.2346 }
+    "geo": {
+      "lat": 60.3236,
+      "lng": 5.2346
+    }
   },
-  "facts": ["Gratis parkering", "Bordservering", "Henting og levering"],
+  "facts": [
+    "Gratis parkering",
+    "Bordservering",
+    "Henting og levering"
+  ],
   "order": {
     "mode": "external",
     "externalUrl": "https://mathopenpizzeria.no/bestill-online/",
@@ -26,5 +33,10 @@
   "social": {
     "facebook": "",
     "instagram": ""
-  }
+  },
+  "payment": [
+    "Kontant ved henting og levering",
+    "Kort ved henting",
+    "Kort til leveringsbudet"
+  ]
 }

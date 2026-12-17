@@ -28,6 +28,7 @@ const siteSchema = z.object({
     geo: z.object({ lat: z.number(), lng: z.number() }),
   }),
   facts: z.array(z.string()),
+  payment: z.array(z.string()).min(1),
   order: z.object({
     // external = link to an ordering service, phone = call only, cart = own ordering (phase 2)
     mode: z.enum(['external', 'phone', 'cart']),
