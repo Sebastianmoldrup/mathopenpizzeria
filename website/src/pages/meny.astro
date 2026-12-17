@@ -65,16 +65,42 @@ import { site } from '../lib/site';
   const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
 
-  // Highlight the category being read, and keep its link in view in the bar
+  const bar = document.querySelector<HTMLElement>('.cats');
+
+  // Highlight the category being read, and keep its link in view in the bar.
+  // Only the bar is scrolled (sideways). scrollIntoView() would also scroll the page
+  // and cut off a smooth scroll that is already running after a click.
   const setActive = (id: string) => {
     links.forEach((a) => {
       const on = a.dataset.catLink === id;
       a.classList.toggle('is-active', on);
-      if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      if (on && bar) {
+        const left = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+        bar.scrollTo({ left, behavior: 'smooth' });
+      }
     });
   };
+
+  // While the page scrolls to a clicked category, the sections it passes must not take over.
+  let jumping = false;
+  let jumpTimer: number | undefined;
+  const endJump = () => {
+    jumping = false;
+    clearTimeout(jumpTimer);
+  };
+  links.forEach((a) =>
+    a.addEventListener('click', () => {
+      jumping = true;
+      setActive(a.dataset.catLink!);
+      clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(endJump, 1500); // fallback for browsers without scrollend
+    }),
+  );
+  addEventListener('scrollend', endJump);
+
   const spy = new IntersectionObserver(
     (entries) => {
+      if (jumping) return;
       for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
     },
     { rootMargin: '-35% 0px -60% 0px' },
