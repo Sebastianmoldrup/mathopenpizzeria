@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { site, hours, formatRange } from '../lib/site';
+
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = hours.exceptions.filter((e) => e.date >= today);
+const fmtDate = (d: string) =>
+  new Intl.DateTimeFormat('nb-NO', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+---
+<BaseLayout title="Kontakt" description={`Kontakt ${site.name}: telefon ${site.phoneDisplay}, ${site.fullAddress}. Åpningstider og veibeskrivelse.`}>
+  <PageHeader eyebrow="Kontakt" title="Kom innom eller ring" lead="Vi svarer på telefonen hele åpningstiden.">
+    <OpenStatus />
+  </PageHeader>
+
+  <section class="wrap contact">
+    <div class="contact__cards" data-hides-callbar>
+      <a class="card card--dark" href={site.telHref}>
+        <Icon name="phone" size={26} />
+        <span class="card__label">Telefon</span>
+        <span class="card__big">{site.phoneDisplay}</span>
+      </a>
+      <a class="card" href={site.mailHref}>
+        <Icon name="mail" size={26} />
+        <span class="card__label">E-post</span>
+        <span class="card__value">{site.email}</span>
+        {site.demo && site.emailIsPlaceholder && <span class="card__note">Må bekreftes</span>}
+      </a>
+      <a class="card" href={site.address.mapsUrl} rel="noopener">
+        <Icon name="pin" size={26} />
+        <span class="card__label">Adresse</span>
+        <span class="card__value">{site.address.street}, {site.address.postalCode} {site.address.city}</span>
+        <span class="card__link">Veibeskrivelse <Icon name="external" size={16} /></span>
+      </a>
+    </div>
+
+    <div class="hours">
+      <h2>Åpningstider</h2>
+      <table>
+        <tbody>
+          {hours.weekly.map((d) => (
+            <tr data-weekday={d.day}>
+              <th scope="row">{cap(d.day)}</th>
+              <td>{formatRange(d.open, d.close)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {upcoming.length > 0 && (
+        <>
+          <h3>Helligdager og unntak</h3>
+          <ul class="exceptions">
+            {upcoming.map((e) => (
+              <li>
+                <span>{e.label} ({fmtDate(e.date)})</span>
+                <span>{e.closed ? 'Stengt' : formatRange(e.open!, e.close!)}</span>
+              </li>
+            ))}
+          </ul>
+          {site.demo && hours.exceptionsArePlaceholder && <p class="note"><Icon name="info" size={16} /> Unntakene er eksempler.</p>}
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Highlight today's row in the opening hours table
+  const names = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
+  const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', weekday: 'short' }).format(new Date());
+  const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(day);
+  document.querySelector(`[data-weekday="${names[idx]}"]`)?.classList.add('is-today');
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .contact__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    text-decoration: none;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--shadow);
+  }
+
+  .card :global(.icon) {
+    margin-bottom: 12px;
+  }
+
+  .card--dark {
+    grid-column: 1 / -1;
+    background: var(--c-ink);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .card__label {
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .card__big {
+    font-family: var(--f-display);
+    font-size: clamp(2.4rem, 6vw, 3.5rem);
+    font-weight: 750;
+    color: var(--c-green);
+  }
+
+  .card__value {
+    font-weight: 650;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-weight: 650;
+  }
+
+  .card__note {
+    justify-self: start;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fff4d6;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .hours h2 {
+    margin-bottom: 16px;
+    font-size: 2rem;
+  }
+
+  .hours h3 {
+    margin: 32px 0 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--c-ink);
+  }
+
+  th,
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tr.is-today {
+    background: var(--c-green-soft);
+    font-weight: 700;
+  }
+
+  tr.is-today th::after {
+    content: ' · i dag';
+    color: #0a5c14;
+  }
+
+  .exceptions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .exceptions li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #fff4d6;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 960px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .contact__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

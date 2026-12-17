@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+<BaseLayout title="Om oss" description={`${site.name} er en pizzeria på ${site.address.city} med bordservering, gratis parkering, henting og levering.`}>
+  <PageHeader eyebrow="Om oss" title="Mat for hele nabolaget" />
+
+  <section class="wrap about">
+    <Photo name="guests" alt="Gjester som spiser pizza" class="about__photo" sizes="(max-width: 860px) 100vw, 45vw" />
+    <div class="about__text">
+      <p class="lead">
+        Velkommen til {site.name}. Vi serverer herlige retter med ferske og gode råvarer, og har et variert utvalg
+        som vi gjerne tilpasser etter det du ønsker.
+      </p>
+      <p>
+        For oss er det viktig at alle får nyte et godt måltid, enten det er i restauranten eller hjemme. Vi holder
+        til sentralt på {site.address.city} med gratis parkering og bordservering, og med rimelige priser og
+        fristende retter er vi sikre på at du får en god opplevelse hos oss.
+      </p>
+      <ul class="facts">
+        {site.facts.map((f) => <li><Icon name="star" size={18} /> {f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <div class="spacer"></div>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+  }
+
+  .about :global(.about__photo) {
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+  }
+
+  .about__text {
+    display: grid;
+    gap: 20px;
+    max-width: 56ch;
+  }
+
+  .facts {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .spacer {
+    height: clamp(72px, 10vw, 128px);
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
