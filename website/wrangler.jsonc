@@ -1,9 +1,15 @@
 // Cloudflare Workers config: serve the static Astro build in dist/.
+// Workers Builds settings: root directory "/website", build "npm run build", deploy "npx wrangler deploy".
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mathopenpizzeria",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Gives a free https://mathopenpizzeria.<account>.workers.dev address
+  "workers_dev": true,
+  // Old preview URLs per version are not needed for a static site
+  "preview_urls": false
 }

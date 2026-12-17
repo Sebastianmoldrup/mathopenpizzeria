@@ -64,10 +64,29 @@ Bildene komprimeres og lages i flere størrelser automatisk.
 - [ ] Legg inn Facebook/Instagram i `site.json` hvis de finnes
 - [ ] Koble domenet og oppdater Google-bedriftsprofilen
 
-## Hosting
+## Hosting (Cloudflare Workers)
 
-Cloudflare Workers Builds: byggekommando `npm run build`, rotmappe `/website`,
-deploy-kommando `npx wrangler deploy`. Se `wrangler.jsonc`.
+Siden hostes som statiske filer på Cloudflare Workers. Oppsettet ligger i `wrangler.jsonc`,
+Node-versjonen i `.node-version` og sikkerhetsheaderne i `public/_headers`.
+
+**Første gang (Cloudflare-dashbordet):** Workers & Pages → Create → Import a repository → velg repoet, og sett:
+
+| Innstilling | Verdi |
+| --- | --- |
+| Root directory | `/website` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+Deretter bygges og publiseres siden automatisk ved hver push til `main`.
+Adressen blir `https://mathopenpizzeria.<konto>.workers.dev`. Eget domene legges til under
+Settings → Domains & Routes.
+
+**Lokalt:**
+
+```sh
+npm run preview:cf   # bygger og kjører som på Cloudflare (med _headers), http://localhost:8787
+npm run deploy       # bygger og publiserer manuelt (krever `npx wrangler login`)
+```
 
 ## Fase 2: egen bestilling
 
