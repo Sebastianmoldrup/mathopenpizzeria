@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import MenuItem from '../components/MenuItem.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { menu, allItems } from '../lib/menu';
+import { site } from '../lib/site';
+---
+<BaseLayout title="Meny" description={`Hele menyen til ${site.name}: pizza, innbakt, burger, grill, kebab, pasta og barnemeny med priser.`}>
+  <PageHeader eyebrow={`${allItems.length} retter`} title="Meny" lead="Pizza, grill og kebab laget på bestilling. Si fra om allergier eller ønsker når du bestiller.">
+    {site.demo && menu.pricesArePlaceholder && <p class="note"><Icon name="info" size={16} /> {menu.note}</p>}
+  </PageHeader>
+
+  <div class="menu-bar" data-menu-bar>
+    <div class="wrap menu-bar__inner">
+      <nav class="cats" aria-label="Kategorier">
+        <ul>
+          {menu.categories.map((c) => (
+            <li><a href={`#${c.id}`} data-cat-link={c.id}>{c.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <label class="search">
+        <span class="sr-only">Søk i menyen</span>
+        <input type="search" placeholder="Søk, f.eks. kylling" autocomplete="off" data-menu-search />
+      </label>
+    </div>
+  </div>
+
+  <div class="wrap menu">
+    <div class="filters" role="group" aria-label="Filtrer">
+      <button type="button" class="chip" aria-pressed="false" data-filter="vegetar"><Icon name="leaf" size={16} /> Vegetar</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="sterk"><Icon name="flame" size={16} /> Sterk</button>
+    </div>
+
+    {menu.categories.map((c) => (
+      <section class="cat" id={c.id} data-cat aria-labelledby={`${c.id}-title`}>
+        <div class="cat__head">
+          <h2 id={`${c.id}-title`}>{c.name}</h2>
+          {c.intro && <p>{c.intro}</p>}
+        </div>
+        <ul class="cat__items">
+          {c.items.filter((i) => i.available).map((item) => <MenuItem item={item} />)}
+        </ul>
+      </section>
+    ))}
+
+    <p class="empty" hidden data-empty>Ingen retter passer søket. Prøv et annet ord, eller ring oss på <a href={site.telHref}>{site.phoneDisplay}</a>.</p>
+
+    <p class="allergy">
+      <Icon name="info" size={18} />
+      <span>Har du allergier? Se <a href="/allergener/">allergenoversikten</a> eller spør oss når du bestiller.</span>
+    </p>
+  </div>
+
+  <CtaBand title="Klar til å bestille?" />
+</BaseLayout>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-cat-link]');
+  const sections = document.querySelectorAll<HTMLElement>('[data-cat]');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const search = document.querySelector<HTMLInputElement>('[data-menu-search]');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+  // Highlight the category being read, and keep its link in view in the bar
+  const setActive = (id: string) => {
+    links.forEach((a) => {
+      const on = a.dataset.catLink === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
+  };
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  sections.forEach((s) => spy.observe(s));
+
+  // Search and filters
+  const active = new Set<string>();
+  const apply = () => {
+    const q = (search?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    items.forEach((el) => {
+      const tags = (el.dataset.tags ?? '').split(' ');
+      const ok = (!q || el.dataset.search!.includes(q)) && [...active].every((t) => tags.includes(t));
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    sections.forEach((s) => (s.hidden = !s.querySelector('[data-item]:not([hidden])')));
+    links.forEach((a) => (a.parentElement!.hidden = !!document.getElementById(a.dataset.catLink!)?.hidden));
+    if (empty) empty.hidden = shown > 0;
+  };
+  search?.addEventListener('input', apply);
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const t = chip.dataset.filter!;
+      const on = !active.has(t);
+      on ? active.add(t) : active.delete(t);
+      chip.setAttribute('aria-pressed', String(on));
+      apply();
+    }),
+  );
+</script>
+
+<style>
+  .note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #fff4d6;
+    font-size: 0.88rem;
+  }
+
+  /* Sticky category bar */
+  .menu-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 40;
+    background: rgb(251 246 238 / 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-block: 1px solid var(--c-line);
+  }
+
+  .menu-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 10px;
+  }
+
+  .cats {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 90%, transparent);
+  }
+
+  .cats ul {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cats a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .cats a:hover {
+    background: rgb(22 20 18 / 0.06);
+  }
+
+  .cats a.is-active {
+    background: var(--c-ink);
+    color: #fff;
+  }
+
+  .search input {
+    width: 220px;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  .search input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--c-ink);
+  }
+
+  @media (max-width: 760px) {
+    .menu-bar__inner {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .search input {
+      width: 100%;
+    }
+  }
+
+  /* Menu */
+  .menu {
+    padding-block: 32px clamp(56px, 9vw, 112px);
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    font: 600 0.9rem var(--f-body);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--c-ink);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .cat {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 2.4fr;
+    gap: 24px 48px;
+    padding-top: 56px;
+    scroll-margin-top: calc(var(--header-h) + 64px);
+  }
+
+  .cat__head {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 88px);
+  }
+
+  .cat__head h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .cat__head p {
+    margin-top: 8px;
+    color: var(--c-muted);
+  }
+
+  .cat__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--c-ink);
+  }
+
+  @media (max-width: 860px) {
+    .cat {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 40px;
+      scroll-margin-top: calc(var(--header-h) + 110px);
+    }
+
+    .cat__head {
+      position: static;
+    }
+  }
+
+  .empty {
+    padding: 40px 0;
+    font-size: 1.1rem;
+  }
+
+  .allergy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 48px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+</style>
