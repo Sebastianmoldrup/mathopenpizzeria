@@ -1,0 +1,6 @@
+[
+  { "label": "Meny", "href": "/meny/" },
+  { "label": "Levering", "href": "/levering/" },
+  { "label": "Om oss", "href": "/om-oss/" },
+  { "label": "Kontakt", "href": "/kontakt/" }
+]

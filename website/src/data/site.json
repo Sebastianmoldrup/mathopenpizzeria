@@ -1,0 +1,30 @@
+{
+  "demo": true,
+  "url": "https://mathopenpizzeria.no",
+  "name": "Mathopen Pizzeria",
+  "tagline": "Pizza, grill og kebab på Mathopen",
+  "description": "Pizza, grill og kebab fra Skareveien 10 på Mathopen. Spis inne, hent selv eller få maten levert. Åpent alle dager 13–22:30.",
+  "orgnr": "925 044 857",
+  "phone": "+4755930369",
+  "phoneDisplay": "55 93 03 69",
+  "email": "post@mathopenpizzeria.no",
+  "emailIsPlaceholder": true,
+  "address": {
+    "street": "Skareveien 10",
+    "postalCode": "5174",
+    "city": "Mathopen",
+    "municipality": "Bergen",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mathopen+Pizzeria+Skareveien+10+5174+Mathopen",
+    "geo": { "lat": 60.3236, "lng": 5.2346 }
+  },
+  "facts": ["Gratis parkering", "Bordservering", "Henting og levering"],
+  "order": {
+    "mode": "external",
+    "externalUrl": "https://mathopenpizzeria.no/bestill-online/",
+    "externalName": "nettbestilling"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": ""
+  }
+}

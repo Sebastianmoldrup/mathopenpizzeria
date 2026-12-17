@@ -1,0 +1,11 @@
+{
+  "minimumOrder": 200,
+  "estimatedMinutes": "40–60",
+  "zonesArePlaceholder": true,
+  "zones": [
+    { "id": "sone-1", "name": "Sone 1", "areas": "Mathopen og Hilleren", "fee": 69 },
+    { "id": "sone-2", "name": "Sone 2", "areas": "Godvik, Alvøen og Loddefjord", "fee": 79 },
+    { "id": "sone-3", "name": "Sone 3", "areas": "Olsvik, Ytrebygda og Kjøkkelvik", "fee": 110 },
+    { "id": "sone-4", "name": "Sone 4", "areas": "Lengre unna – ring og spør", "fee": 119 }
+  ]
+}

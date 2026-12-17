@@ -1,0 +1,17 @@
+{
+  "timezone": "Europe/Oslo",
+  "weekly": [
+    { "day": "mandag", "open": "13:00", "close": "22:30" },
+    { "day": "tirsdag", "open": "13:00", "close": "22:30" },
+    { "day": "onsdag", "open": "13:00", "close": "22:30" },
+    { "day": "torsdag", "open": "13:00", "close": "22:30" },
+    { "day": "fredag", "open": "13:00", "close": "22:30" },
+    { "day": "lørdag", "open": "13:00", "close": "22:30" },
+    { "day": "søndag", "open": "13:00", "close": "22:30" }
+  ],
+  "exceptions": [
+    { "date": "2026-12-24", "label": "Julaften", "closed": true },
+    { "date": "2026-12-31", "label": "Nyttårsaften", "open": "13:00", "close": "18:00" }
+  ],
+  "exceptionsArePlaceholder": true
+}
