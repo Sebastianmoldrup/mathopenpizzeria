@@ -1,0 +1,133 @@
+---
+// "Åpent nå – stenger 22:30" / "Stengt – åpner 13:00".
+// The page is static, so the status is worked out in the visitor's browser from hours.json.
+// Without JavaScript it shows the regular hours instead.
+import { hours, sameHoursEveryDay, formatRange } from '../lib/site';
+
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+
+const fallback = sameHoursEveryDay
+  ? `Alle dager ${formatRange(hours.weekly[0].open, hours.weekly[0].close)}`
+  : 'Se åpningstider';
+---
+<span class={`status status--${tone}`} data-open-status data-hours={JSON.stringify(hours)}>
+  <span class="status__dot" aria-hidden="true"></span>
+  <span class="status__text">{fallback}</span>
+</span>
+
+<script>
+  type Hours = {
+    timezone: string;
+    weekly: { open: string; close: string }[];
+    exceptions: { date: string; label: string; closed?: boolean; open?: string; close?: string }[];
+  };
+
+  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+
+  function nowIn(tz: string) {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23',
+      }).formatToParts(new Date()).map((p) => [p.type, p.value]),
+    );
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return {
+      date: `${parts.year}-${parts.month}-${parts.day}`,
+      dayIndex: days.indexOf(parts.weekday),
+      minutes: Number(parts.hour) * 60 + Number(parts.minute),
+    };
+  }
+
+  function hoursFor(h: Hours, date: string, dayIndex: number) {
+    const ex = h.exceptions.find((e) => e.date === date);
+    if (ex?.closed) return null;
+    if (ex?.open && ex.close) return { open: ex.open, close: ex.close };
+    return h.weekly[dayIndex];
+  }
+
+  function statusText(h: Hours) {
+    const now = nowIn(h.timezone);
+    const today = hoursFor(h, now.date, now.dayIndex);
+    if (today && now.minutes >= toMin(today.open) && now.minutes < toMin(today.close)) {
+      return { open: true, text: `Åpent nå · stenger ${today.close}` };
+    }
+    if (today && now.minutes < toMin(today.open)) {
+      return { open: false, text: `Stengt · åpner ${today.open}` };
+    }
+    // Find the next day that has opening hours
+    const names = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'];
+    for (let i = 1; i <= 7; i++) {
+      const d = new Date(`${now.date}T12:00:00Z`);
+      d.setUTCDate(d.getUTCDate() + i);
+      const iso = d.toISOString().slice(0, 10);
+      const idx = (now.dayIndex + i) % 7;
+      const next = hoursFor(h, iso, idx);
+      if (next) {
+        const when = i === 1 ? 'i morgen' : names[idx];
+        return { open: false, text: `Stengt · åpner ${when} ${next.open}` };
+      }
+    }
+    return { open: false, text: 'Stengt' };
+  }
+
+  function render() {
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+      const h = JSON.parse(el.dataset.hours!) as Hours;
+      const s = statusText(h);
+      el.dataset.state = s.open ? 'open' : 'closed';
+      el.querySelector('.status__text')!.textContent = s.text;
+    });
+  }
+
+  render();
+  setInterval(render, 60_000);
+</script>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .status--light {
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink);
+  }
+
+  .status--dark {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+
+  .status__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-muted);
+  }
+
+  [data-state='open'] .status__dot {
+    background: var(--c-green);
+    box-shadow: 0 0 0 0 rgb(0 185 22 / 0.6);
+    animation: pulse 2s infinite;
+  }
+
+  [data-state='closed'] .status__dot {
+    background: var(--c-tomato);
+  }
+
+  @keyframes pulse {
+    70% { box-shadow: 0 0 0 8px rgb(0 185 22 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(0 185 22 / 0); }
+  }
+</style>

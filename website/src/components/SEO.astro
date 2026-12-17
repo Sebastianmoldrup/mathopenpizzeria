@@ -1,0 +1,68 @@
+---
+import { site, hours } from '../lib/site';
+import { getImage as optimise } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getImage } from '../lib/images';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+}
+
+const { title, description = site.description, image } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} – ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await optimise({ src: image ?? getImage('hero-pizza'), width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogUrl = new URL(og.src, site.url).href;
+
+const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// Structured data so Google can show hours, address, phone and menu link in search and Maps.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  description: site.description,
+  servesCuisine: ['Pizza', 'Grill', 'Kebab'],
+  priceRange: 'kr',
+  hasMenu: new URL('/meny/', site.url).href,
+  acceptsReservations: false,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressRegion: site.address.municipality,
+    addressCountry: 'NO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.address.geo.lat, longitude: site.address.geo.lng },
+  openingHoursSpecification: hours.weekly.map((d, i) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${dayNames[i]}`,
+    opens: d.open,
+    closes: d.close,
+  })),
+  identifier: { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: site.orgnr.replace(/\s/g, '') },
+  sameAs: Object.values(site.social).filter(Boolean),
+};
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{site.demo && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="nb_NO" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

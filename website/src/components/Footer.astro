@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
+import { site, hours, navigation, formatRange, sameHoursEveryDay } from '../lib/site';
+
+const year = new Date().getFullYear();
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const socials = (['facebook', 'instagram'] as const).filter((k) => site.social[k]);
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <Logo height={34} />
+      <p>{site.tagline}. Spis inne, hent selv eller få maten levert.</p>
+      <OpenStatus tone="dark" />
+      {socials.length > 0 && (
+        <ul class="footer__social">
+          {socials.map((k) => (
+            <li><a href={site.social[k]} rel="noopener"><Icon name={k} size={20} label={cap(k)} /></a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div>
+      <h2>Besøk oss</h2>
+      <address>
+        {site.address.street}<br />
+        {site.address.postalCode} {site.address.city}
+      </address>
+      <a class="footer__link" href={site.address.mapsUrl} rel="noopener">
+        <Icon name="directions" size={16} /> Veibeskrivelse
+      </a>
+    </div>
+
+    <div>
+      <h2>Åpningstider</h2>
+      {sameHoursEveryDay ? (
+        <p>Alle dager<br />{formatRange(hours.weekly[0].open, hours.weekly[0].close)}</p>
+      ) : (
+        <ul class="footer__hours">
+          {hours.weekly.map((d) => <li><span>{cap(d.day)}</span> {formatRange(d.open, d.close)}</li>)}
+        </ul>
+      )}
+    </div>
+
+    <div>
+      <h2>Kontakt</h2>
+      <ul class="footer__contact">
+        <li><a href={site.telHref}><Icon name="phone" size={16} /> {site.phoneDisplay}</a></li>
+        <li><a href={site.mailHref}><Icon name="mail" size={16} /> {site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>© {year} {site.name} · Org.nr. {site.orgnr}</p>
+    <ul>
+      {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href="/allergener/">Allergener</a></li>
+      <li><a href="/personvern/">Personvern</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-ink);
+    color: #d9d3ca;
+    padding-block: 64px calc(24px + var(--callbar-h));
+    font-size: 0.95rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .footer__brand {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+
+  .footer__brand p {
+    max-width: 32ch;
+  }
+
+  .footer h2 {
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: #fff;
+    letter-spacing: 0;
+  }
+
+  .footer address {
+    font-style: normal;
+    margin-bottom: 10px;
+  }
+
+  .footer a {
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer__link,
+  .footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer__contact {
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: 8px;
+  }
+
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-size: 0.85rem;
+    color: #a39b90;
+  }
+
+  .footer__bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

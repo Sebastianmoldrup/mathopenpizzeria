@@ -1,0 +1,237 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
+import { site, navigation } from '../lib/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="header" data-header>
+  <div class="wrap header__inner">
+    <Logo />
+
+    <nav class="header__nav" aria-label="Hovedmeny">
+      <ul>
+        {navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <span class="header__status"><OpenStatus /></span>
+      <a class="header__phone" href={site.telHref}>
+        <Icon name="phone" size={18} />
+        <span>{site.phoneDisplay}</span>
+      </a>
+      <a class="btn btn--green btn--sm header__order" href="/bestill/">Bestill</a>
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny" data-menu-toggle>
+        <span class="sr-only">Meny</span>
+        <Icon name="menu" size={24} class="i-open" />
+        <Icon name="close" size={24} class="i-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobilmeny" hidden data-menu>
+    <nav class="wrap" aria-label="Mobilmeny">
+      <OpenStatus />
+      <ul>
+        <li><a href="/">Hjem</a></li>
+        {navigation.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a href="/bestill/">Bestill</a></li>
+      </ul>
+      <div class="mobile-menu__cta">
+        <a class="btn btn--green" href="/bestill/"><Icon name="bag" /> Bestill mat</a>
+        <a class="btn btn--ghost" href={site.telHref}><Icon name="phone" /> Ring {site.phoneDisplay}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+  // Add a shadow once the page is scrolled
+  const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(251 246 238 / 0.86);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    transition: box-shadow 0.25s var(--ease);
+  }
+
+  .header.is-scrolled {
+    box-shadow: 0 1px 0 var(--c-line), 0 10px 30px rgb(22 20 18 / 0.06);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--header-h);
+  }
+
+  .header__nav {
+    margin-right: auto;
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header__nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .header__nav a:hover {
+    background: rgb(22 20 18 / 0.06);
+  }
+
+  .header__nav a[aria-current='page'] {
+    background: var(--c-ink);
+    color: #fff;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .header__toggle :global(.i-close),
+  .header__toggle[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+
+  .header__toggle[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--c-line);
+    height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding-block: 24px 40px;
+  }
+
+  .mobile-menu ul {
+    margin: 20px 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-menu li a {
+    display: block;
+    padding: 10px 0;
+    font-family: var(--f-display);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .mobile-menu li a[aria-current='page'] {
+    color: var(--c-muted);
+  }
+
+  .mobile-menu__cta {
+    display: grid;
+    gap: 12px;
+  }
+
+  :global(.menu-open) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 1100px) {
+    .header__status {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .header__nav,
+    .header__phone span {
+      display: none;
+    }
+
+    .header__inner {
+      justify-content: space-between;
+    }
+
+    .header__phone {
+      width: 44px;
+      height: 44px;
+      justify-content: center;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px var(--c-line);
+    }
+
+    .header__toggle {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .header__order {
+      display: none;
+    }
+  }
+</style>

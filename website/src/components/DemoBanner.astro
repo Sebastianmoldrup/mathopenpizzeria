@@ -1,0 +1,22 @@
+---
+import { site } from '../lib/site';
+---
+{site.demo && (
+  <div class="demo-banner" role="note">
+    <strong>Forslag til ny nettside.</strong> Bilder er eksempler, og priser må bekreftes før lansering.
+  </div>
+)}
+
+<style>
+  .demo-banner {
+    padding: 8px var(--gutter);
+    background: var(--c-ink);
+    color: #fff;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .demo-banner strong {
+    color: var(--c-green);
+  }
+</style>
