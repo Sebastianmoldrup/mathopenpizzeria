@@ -13,6 +13,8 @@ interface Props {
   loading?: 'eager' | 'lazy';
   class?: string;
   badge?: boolean;
+  /** AVIF is smallest but slow to decode on phones; the hero uses WebP only. */
+  formats?: ('avif' | 'webp')[];
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   loading = 'lazy',
   class: className,
   badge = true,
+  formats = ['avif', 'webp'],
 } = Astro.props;
 const src = getImage(name);
 ---
@@ -32,7 +35,7 @@ const src = getImage(name);
     alt={alt}
     widths={widths.filter((w) => w <= src.width)}
     sizes={sizes}
-    formats={['avif', 'webp']}
+    formats={formats}
     loading={loading}
     fetchpriority={loading === 'eager' ? 'high' : undefined}
   />

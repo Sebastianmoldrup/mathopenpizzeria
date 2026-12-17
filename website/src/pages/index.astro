@@ -18,7 +18,7 @@ const hoursText = sameHoursEveryDay
 <BaseLayout>
   <!-- Hero -->
   <section class="hero">
-    <Photo name={home.hero.image} alt={home.hero.imageAlt} loading="eager" class="hero__bg" sizes="100vw" />
+    <Photo name={home.hero.image} alt={home.hero.imageAlt} loading="eager" class="hero__bg" sizes="100vw" formats={['webp']} />
     <div class="wrap hero__content">
       <OpenStatus tone="dark" />
       <p class="hero__eyebrow">{home.hero.eyebrow}</p>
