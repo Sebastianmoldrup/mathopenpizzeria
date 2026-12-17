@@ -91,4 +91,5 @@ export const sameHoursEveryDay = hours.weekly.every(
   (d) => d.open === hours.weekly[0].open && d.close === hours.weekly[0].close,
 );
 
-export const formatKr = (n: number) => `${n.toLocaleString('nb-NO')} kr`;
+/** "199 kr" with a non-breaking space, so the price never splits across lines */
+export const formatKr = (n: number) => `${n.toLocaleString('nb-NO')}\u00a0kr`;
