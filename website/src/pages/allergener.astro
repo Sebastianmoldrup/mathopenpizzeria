@@ -1,0 +1,146 @@
+---
+// Built from menu.json: fill in "allergens" per dish there, and this table updates itself.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { ALLERGENS, menu } from '../lib/menu';
+import { site } from '../lib/site';
+
+const keys = Object.keys(ALLERGENS) as (keyof typeof ALLERGENS)[];
+const filled = menu.categories.some((c) => c.items.some((i) => i.allergens.length > 0));
+---
+<BaseLayout title="Allergener" description={`Allergener i rettene til ${site.name}.`}>
+  <PageHeader
+    eyebrow="Matinformasjon"
+    title="Allergener"
+    lead="Vi merker de 14 allergenene som skal oppgis etter matinformasjonsforskriften. Si alltid fra om allergier når du bestiller."
+  />
+
+  <section class="wrap allergens">
+    {!filled && (
+      <div class="pending">
+        <Icon name="info" size={22} />
+        <div>
+          <h2>Oversikten kommer</h2>
+          <p>
+            Allergenene fylles inn per rett i menyen, og tabellen under lages automatisk. Til da: ring
+            <a href={site.telHref}>{site.phoneDisplay}</a>, så sier vi hva rettene inneholder.
+          </p>
+        </div>
+      </div>
+    )}
+
+    <ul class="legend">
+      {keys.map((k) => <li>{ALLERGENS[k]}</li>)}
+    </ul>
+
+    {filled && menu.categories.map((c) => (
+      <div class="table-wrap">
+        <table>
+          <caption>{c.name}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rett</th>
+              {keys.map((k) => <th scope="col"><span>{ALLERGENS[k]}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {c.items.map((i) => (
+              <tr>
+                <th scope="row">{i.name}</th>
+                {keys.map((k) => (
+                  <td>{i.allergens.includes(k) ? <span class="dot" aria-label="Ja">●</span> : <span class="sr-only">Nei</span>}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .allergens {
+    display: grid;
+    gap: 32px;
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .pending {
+    display: flex;
+    gap: 16px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .pending h2 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+
+  .pending a {
+    font-weight: 700;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legend li {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  caption {
+    padding-bottom: 8px;
+    text-align: left;
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    border-bottom: 1px solid var(--c-line);
+    text-align: center;
+  }
+
+  thead th span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 600;
+  }
+
+  th[scope='row'],
+  thead th:first-child {
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .dot {
+    color: var(--c-tomato);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../lib/site';
+---
+<BaseLayout title="Personvern" description={`Slik behandler ${site.name} personopplysninger.`}>
+  <PageHeader eyebrow="Personvern" title="Personvern" />
+  <article class="wrap prose">
+    <p class="lead">Denne nettsiden samler inn så lite som mulig om deg.</p>
+
+    <h2>Nettsiden</h2>
+    <p>Nettsiden bruker ikke informasjonskapsler (cookies) til sporing eller reklame, og vi har ingen analyseverktøy som følger deg på tvers av nettsteder.</p>
+
+    <h2>Bestilling</h2>
+    <p>
+      Når du bestiller, trenger vi navn, telefonnummer og eventuelt adresse for å lage og levere maten.
+      Opplysningene brukes bare til bestillingen, og slettes når de ikke lenger trengs.
+      Bestiller du gjennom en ekstern bestillingstjeneste, gjelder også deres personvernerklæring.
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      {site.name} er ansvarlig for behandlingen. Spørsmål om personvern kan sendes til
+      <a href={site.mailHref}>{site.email}</a> eller tas på telefon <a href={site.telHref}>{site.phoneDisplay}</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 70ch;
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .prose h2 {
+    margin: 40px 0 10px;
+    font-size: 1.6rem;
+  }
+
+  .prose a {
+    font-weight: 650;
+  }
+</style>
