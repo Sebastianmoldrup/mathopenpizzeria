@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "Skareveien 10 · Mathopen",
+    "title": "Pizza, grill og kebab – rett fra Mathopen.",
+    "lead": "Spis inne, hent selv eller få maten levert på døren. Varmt fra ovnen alle dager fra 13 til halv elleve.",
+    "image": "hero-pizza",
+    "imageAlt": "Pizza med grønnsaker og kjøtt i en pizzaeske"
+  },
+  "ticker": ["Pizza", "Innbakt", "Burger", "Grill", "Kebab", "Pita", "Pasta", "Barnemeny"],
+  "favorites": {
+    "title": "Favorittene",
+    "lead": "Et utvalg fra menyen. Alle priser er for liten størrelse der det finnes flere."
+  },
+  "ways": {
+    "title": "Akkurat slik du vil ha det",
+    "pickup": "Bestill på nett eller ring, og hent når det passer deg.",
+    "dinein": "Bordservering og gratis parkering rett utenfor."
+  },
+  "about": {
+    "eyebrow": "Om oss",
+    "title": "Et nabolagssted med plass til alle",
+    "text": "Vi serverer herlige retter med ferske og gode råvarer, og tilpasser maten etter det du ønsker. Det viktigste for oss er at alle får et godt måltid – i restauranten eller hjemme i sofaen.",
+    "image": "pizza-closeup",
+    "imageAlt": "Nærbilde av pizza med paprika, oliven og løk"
+  }
+}
