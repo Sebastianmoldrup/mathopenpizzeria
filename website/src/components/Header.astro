@@ -23,7 +23,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 
     <div class="header__actions">
       <span class="header__status"><OpenStatus /></span>
-      <a class="header__phone" href={site.telHref}>
+      <a class="header__phone" href={site.telHref} aria-label={`Ring oss på ${site.phoneDisplay}`}>
         <Icon name="phone" size={18} />
         <span>{site.phoneDisplay}</span>
       </a>
