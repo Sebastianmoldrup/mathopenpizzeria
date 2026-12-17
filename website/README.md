@@ -1,7 +1,8 @@
 # Mathopen Pizzeria – nettside
 
 Statisk nettside bygget med [Astro](https://astro.build), hostet på Cloudflare Workers.
-Fase 1 i [designdokumentet](../docs/design-doc.md).
+Fase 1 i [designdokumentet](../docs/design-doc.md). Mer dokumentasjon ligger i [docs/](../docs/README.md):
+arkitektur, oppskrifter på endringer, sikkerhet og plan for egen bestilling.
 
 ```sh
 npm install
