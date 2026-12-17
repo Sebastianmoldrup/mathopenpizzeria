@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+<BaseLayout title="Fant ikke siden">
+  <section class="wrap notfound">
+    <p class="big" aria-hidden="true">404</p>
+    <h1>Denne siden er spist opp.</h1>
+    <p class="lead">Siden finnes ikke lenger, eller adressen er skrevet feil.</p>
+    <div class="actions" data-hides-callbar>
+      <a class="btn btn--green" href="/meny/"><Icon name="pizza" /> Se menyen</a>
+      <a class="btn btn--ghost" href={site.telHref}><Icon name="phone" /> Ring {site.phoneDisplay}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding-block: clamp(64px, 12vw, 160px);
+  }
+
+  .big {
+    font-family: var(--f-display);
+    font-size: clamp(6rem, 22vw, 14rem);
+    font-weight: 800;
+    line-height: 0.8;
+    color: var(--c-green);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
