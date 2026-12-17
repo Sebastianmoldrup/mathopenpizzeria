@@ -5,9 +5,9 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { site, delivery, formatKr } from '../lib/site';
 
-// One colour per zone, from the centre outwards
-const colors = ['#00b916', '#5fd16c', '#a9e6af', '#dff5e1'];
-const rings = [...delivery.zones].reverse();
+// Zones are coloured by position (zone-1 = closest), see the CSS below.
+// Classes instead of inline styles keep the Content Security Policy strict.
+const rings = delivery.zones.map((z, i) => ({ ...z, n: i + 1 })).reverse();
 ---
 <BaseLayout title="Levering" description={`Levering fra ${site.name}: soner, priser og minstebeløp. Fra ${formatKr(Math.min(...delivery.zones.map((z) => z.fee)))}.`}>
   <PageHeader
@@ -18,8 +18,8 @@ const rings = [...delivery.zones].reverse();
 
   <section class="wrap delivery">
     <figure class="zones-art" aria-hidden="true">
-      {rings.map((z, i) => (
-        <span class="ring" style={`--s:${100 - i * 22}%; --c:${colors[delivery.zones.length - 1 - i]}`}>
+      {rings.map((z) => (
+        <span class={`ring zone-${z.n}`}>
           <span class="ring__label">{z.name}</span>
         </span>
       ))}
@@ -31,7 +31,7 @@ const rings = [...delivery.zones].reverse();
       <ul class="zones">
         {delivery.zones.map((z, i) => (
           <li>
-            <span class="zones__dot" style={`--c:${colors[i]}`}></span>
+            <span class={`zones__dot zone-${i + 1}`}></span>
             <span class="zones__name">
               <strong>{z.name}</strong>
               <span>{z.areas}</span>
@@ -75,6 +75,11 @@ const rings = [...delivery.zones].reverse();
     aspect-ratio: 1;
     margin: 0;
   }
+
+  .zone-1 { --c: #00b916; --s: 34%; }
+  .zone-2 { --c: #5fd16c; --s: 56%; }
+  .zone-3 { --c: #a9e6af; --s: 78%; }
+  .zone-4 { --c: #dff5e1; --s: 100%; }
 
   .ring {
     position: absolute;
