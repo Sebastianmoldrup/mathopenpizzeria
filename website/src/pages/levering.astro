@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { site, delivery, formatKr } from '../lib/site';
+
+// One colour per zone, from the centre outwards
+const colors = ['#00b916', '#5fd16c', '#a9e6af', '#dff5e1'];
+const rings = [...delivery.zones].reverse();
+---
+<BaseLayout title="Levering" description={`Levering fra ${site.name}: soner, priser og minstebeløp. Fra ${formatKr(Math.min(...delivery.zones.map((z) => z.fee)))}.`}>
+  <PageHeader
+    eyebrow="Rett på døren"
+    title="Levering"
+    lead={`Vi kjører ut varm mat ved bestilling over ${formatKr(delivery.minimumOrder)}. Prisen avhenger av hvor du bor.`}
+  />
+
+  <section class="wrap delivery">
+    <figure class="zones-art" aria-hidden="true">
+      {rings.map((z, i) => (
+        <span class="ring" style={`--s:${100 - i * 22}%; --c:${colors[delivery.zones.length - 1 - i]}`}>
+          <span class="ring__label">{z.name}</span>
+        </span>
+      ))}
+      <span class="pin"><Icon name="pizza" size={26} /></span>
+      <figcaption>Illustrasjon – ikke målestokk</figcaption>
+    </figure>
+
+    <div class="delivery__info">
+      <ul class="zones">
+        {delivery.zones.map((z, i) => (
+          <li>
+            <span class="zones__dot" style={`--c:${colors[i]}`}></span>
+            <span class="zones__name">
+              <strong>{z.name}</strong>
+              <span>{z.areas}</span>
+            </span>
+            <span class="zones__fee">{formatKr(z.fee)}</span>
+          </li>
+        ))}
+      </ul>
+      {site.demo && delivery.zonesArePlaceholder && (
+        <p class="note"><Icon name="info" size={16} /> Områdene i hver sone er eksempler og må bekreftes.</p>
+      )}
+
+      <dl class="facts">
+        <div><dt>Minstebeløp</dt><dd>{formatKr(delivery.minimumOrder)}</dd></div>
+        <div><dt>Leveringstid</dt><dd>ca. {delivery.estimatedMinutes} min</dd></div>
+        <div><dt>Betaling</dt><dd>Kort eller kontant til budet</dd></div>
+      </dl>
+
+      <p class="unsure">
+        Usikker på sonen din? Ring <a href={site.telHref}>{site.phoneDisplay}</a>, så sier vi hva det koster.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand title="Bestill levering" />
+</BaseLayout>
+
+<style>
+  .delivery {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    padding-bottom: clamp(72px, 10vw, 128px);
+  }
+
+  .zones-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    margin: 0;
+  }
+
+  .ring {
+    position: absolute;
+    width: var(--s);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 2px var(--c-cream);
+  }
+
+  .ring__label {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-ink);
+  }
+
+  .pin {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--c-ink);
+    color: #fff;
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.6);
+  }
+
+  .zones-art figcaption {
+    position: absolute;
+    bottom: -28px;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+  }
+
+  .delivery__info {
+    display: grid;
+    gap: 24px;
+  }
+
+  .zones {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--c-ink);
+  }
+
+  .zones li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .zones__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(22 20 18 / 0.15);
+  }
+
+  .zones__name {
+    display: grid;
+  }
+
+  .zones__name strong {
+    font-family: var(--f-display);
+    font-size: 1.2rem;
+  }
+
+  .zones__name span {
+    color: var(--c-muted);
+    font-size: 0.95rem;
+  }
+
+  .zones__fee {
+    font-family: var(--f-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #fff4d6;
+    font-size: 0.88rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0;
+  }
+
+  .facts div {
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--c-paper);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .facts dt {
+    font-size: 0.8rem;
+    color: var(--c-muted);
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-weight: 700;
+  }
+
+  .unsure a {
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .delivery {
+      grid-template-columns: 1fr;
+    }
+
+    .zones-art {
+      max-width: 420px;
+      width: 100%;
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
