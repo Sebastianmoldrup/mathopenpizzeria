@@ -1,0 +1,1582 @@
+{
+  "note": "Priser fra dagens menyside (mathopenpizzeria.no/meny). Noen priser avviker fra nettbestillingen og må bekreftes.",
+  "pricesArePlaceholder": true,
+  "categories": [
+    {
+      "id": "pizza",
+      "name": "Pizza",
+      "intro": "Alle pizzaer kan bestilles glutenfrie for 249 kr.",
+      "items": [
+        {
+          "id": "margherita",
+          "name": "Margherita",
+          "description": "Tomatsaus, ost",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 159
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 249
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "vegetar"
+          ],
+          "available": true
+        },
+        {
+          "id": "sicilia",
+          "name": "Sicilia",
+          "description": "Tomatsaus, ost, kjøttsaus",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 269
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "capricciosa",
+          "name": "Capricciosa",
+          "description": "Tomatsaus, ost, skinke, fersk champignon",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "chicken",
+          "name": "Chicken",
+          "description": "Tomatsaus, ost, marinert kyllingfilet",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "fylling-spesial",
+          "name": "Fylling Spesial",
+          "description": "Tomatsaus, ost, marinert biffkjøtt, pepperoni, bacon, løk",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "naxos",
+          "name": "Naxos",
+          "description": "Tomatsaus, ost, marinert biffkjøtt, løk, paprika, fersk champignon",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kebabpizza",
+          "name": "Kebabpizza",
+          "description": "Tomatsaus, ost, marinert biffkjøtt, tomat, løk, jalapeños",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "spicy-kylling",
+          "name": "Spicy Kylling",
+          "description": "Tomatsaus, ost, marinert kylling, biff, løk, jalapeños, tortillachips",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "mexicana",
+          "name": "Mexicana",
+          "description": "Tomatsaus, ost, kjøttsaus, bacon, pepperoni, løk, fersk tomat",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "venezia",
+          "name": "Venezia",
+          "description": "Tomatsaus, ost, marinert kyllingfilet, løk, paprika",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "eldorado",
+          "name": "Eldorado",
+          "description": "Tomatsaus, ost, pepperoni, paprika",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "vegetariana",
+          "name": "Vegetariana",
+          "description": "Tomatsaus, ost, paprika, tomat, mais, løk, fersk champignon, oliven",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "vegetar"
+          ],
+          "available": true
+        },
+        {
+          "id": "sicilia-spesial",
+          "name": "Sicilia Spesial",
+          "description": "Tomatsaus, ost, kjøttdeig",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "favoritt",
+          "name": "Favoritt",
+          "description": "Tomatsaus, ost, biff, pepperoni",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "gyrospizza",
+          "name": "Gyrospizza",
+          "description": "Tomatsaus, ost, gyroskjøtt, pommes frites, hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 239
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 329
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "bella-napoli",
+          "name": "Bella Napoli",
+          "description": "Tomatsaus, ost, skinke",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 269
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pasana",
+          "name": "Pasana",
+          "description": "Tomatsaus, ost, bacon, løk",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "rosa",
+          "name": "Rosa",
+          "description": "Tomatsaus, ost, skinke, ananas",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "biffen",
+          "name": "Biffen",
+          "description": "Tomatsaus, ost, marinert biffkjøtt",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 179
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "mathopen-spesial",
+          "name": "Mathopen Spesial",
+          "description": "Tomatsaus, ost, marinert biffkjøtt, skinke, kjøttboller, tomat, løk",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "husets"
+          ],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "kyllingpizza",
+          "name": "Kyllingpizza",
+          "description": "Tomatsaus, ost, marinert kyllingfilet, paprika, mais, løk",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "hot-pizza",
+          "name": "Hot Pizza",
+          "description": "Tomatsaus, ost, kjøttboller, løk, mais, jalapeños",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "tacopizza",
+          "name": "Tacopizza",
+          "description": "Tomatsaus, ost, kjøttboller, tortillachips, løk, jalapeños",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "milano",
+          "name": "Milano",
+          "description": "Tomatsaus, ost, marinert biffkjøtt, skinke",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "mamma-mia",
+          "name": "Mamma Mia",
+          "description": "Tomatsaus, ost, pepperoni, kjøttsaus, løk, fersk champignon",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "mafiosa",
+          "name": "Mafiosa",
+          "description": "Tomatsaus, ost, marinert lammekjøtt, fersk tomat, løk, jalapeños",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "donerpizza",
+          "name": "Dønerpizza",
+          "description": "Tomatsaus, ost, døner, isbergsalat, fersk tomat, agurk, hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 199
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 299
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "fem-kjott",
+          "name": "Fem kjøtt",
+          "description": "Velg fem typer kjøtt",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 239
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 319
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pizza-vikinger",
+          "name": "Pizza Vikinger",
+          "description": "Tomatsaus, ost, biff, pommes frites, hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 239
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 329
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pizza-spaniola",
+          "name": "Pizza Spaniola",
+          "description": "Tomatsaus, ost, skinke, pepperoni",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 189
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "glutenfri-pizza",
+          "name": "Glutenfri pizza",
+          "description": "Velg hvilken som helst pizza fra menyen",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 249
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "glutenfri"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "innbakt",
+      "name": "Innbakt pizza",
+      "items": [
+        {
+          "id": "calzone",
+          "name": "Calzone",
+          "description": "Tomatsaus, ost, skinke",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "calamma",
+          "name": "Calamma",
+          "description": "Tomatsaus, ost, lammekjøtt",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "biff-innbakt",
+          "name": "Biff innbakt",
+          "description": "Tomatsaus, ost, marinert biffkjøtt",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "halv-innbakt",
+          "name": "Halv innbakt",
+          "description": "Tomatsaus, ost, biffkjøtt, tomat, løk, paprika, bernaisesaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 219
+            }
+          ],
+          "allergens": [],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "romana",
+          "name": "Romana",
+          "description": "Tomatsaus, ost, kjøttsaus, løk",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kylling-innbakt",
+          "name": "Kylling innbakt",
+          "description": "Tomatsaus, ost, marinert kyllingfilet",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "doner-innbakt",
+          "name": "Døner innbakt",
+          "description": "Tomatsaus, ost, døner",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "burger",
+      "name": "Burger",
+      "items": [
+        {
+          "id": "hamburger",
+          "name": "Hamburger",
+          "description": "Med pommes frites, salat, tomat, løk og agurkdressing",
+          "sizes": [
+            {
+              "id": "160g",
+              "label": "160 g",
+              "price": 159
+            },
+            {
+              "id": "320g",
+              "label": "320 g",
+              "price": 269
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "cheeseburger",
+          "name": "Cheeseburger",
+          "description": "Med ost, pommes frites, salat, tomat, løk og agurkdressing",
+          "sizes": [
+            {
+              "id": "160g",
+              "label": "160 g",
+              "price": 179
+            },
+            {
+              "id": "320g",
+              "label": "320 g",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "baconburger",
+          "name": "Baconburger",
+          "description": "Med bacon, pommes frites, salat, tomat, løk og agurkdressing",
+          "sizes": [
+            {
+              "id": "160g",
+              "label": "160 g",
+              "price": 179
+            },
+            {
+              "id": "320g",
+              "label": "320 g",
+              "price": 279
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "cheese-bacon-burger",
+          "name": "Cheese Bacon Burger",
+          "description": "Med ost, bacon, salat, tomat, løk, agurkdressing og pommes frites",
+          "sizes": [
+            {
+              "id": "160g",
+              "label": "160 g",
+              "price": 189
+            },
+            {
+              "id": "320g",
+              "label": "320 g",
+              "price": 289
+            }
+          ],
+          "allergens": [],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "hot-burger",
+          "name": "Hot Burger",
+          "description": "Med jalapeños, pommes frites, salat, tomat, løk og dressing",
+          "sizes": [
+            {
+              "id": "160g",
+              "label": "160 g",
+              "price": 169
+            },
+            {
+              "id": "320g",
+              "label": "320 g",
+              "price": 269
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "kyllingburger",
+          "name": "Kyllingburger",
+          "description": "Med pommes frites, salat, tomat, løk og agurkdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 179
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "grill",
+      "name": "Grill",
+      "items": [
+        {
+          "id": "biffsnadder",
+          "name": "Biffsnadder",
+          "description": "Marinert biffkjøtt, pommes frites, salat, tomat, agurk og bernaisesaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "kyllingsnadder",
+          "name": "Kyllingsnadder",
+          "description": "Marinert kylling, salat, tomat, agurk, dressing og hvitløksaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "biffmix",
+          "name": "Biffmix",
+          "description": "Marinert biffkjøtt, løk, champignon, paprika, salat, tomat, agurk og pommes frites",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 239
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kyllingmix",
+          "name": "Kyllingmix",
+          "description": "Marinert kylling, løk, champignon, paprika, pommes frites, salat, tomat og agurk",
+          "sizes": [],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "meksikansk-biffmix",
+          "name": "Meksikansk biffmix",
+          "description": "Marinert biffkjøtt, løk, champignon, paprika, jalapeños, pommes frites, salat og peppersaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 239
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "meksikansk-kyllingmix",
+          "name": "Meksikansk kyllingmix",
+          "description": "Marinert kylling, løk, champignon, paprika, jalapeños, pommes frites, salat og peppersaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 239
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "sterk"
+          ],
+          "available": true
+        },
+        {
+          "id": "lovstektallerken",
+          "name": "Løvstektallerken",
+          "description": "Løvstek med pommes frites, bernaisesaus, salat, tomat og agurk",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 209
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "halv-kylling",
+          "name": "Halv kylling",
+          "description": "Med pommes frites, salat, tomat, løk og agurkdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kebabtallerken-kylling",
+          "name": "Kebabtallerken kylling",
+          "description": "Kylling, pommes frites, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kebabtallerken-lam",
+          "name": "Kebabtallerken lam",
+          "description": "Lam, pommes frites, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kebabtallerken-biff",
+          "name": "Kebabtallerken biff",
+          "description": "Marinert biffkjøtt, pommes frites, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kebabtallerken-doner",
+          "name": "Kebabtallerken døner",
+          "description": "Døner, pommes frites, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 229
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "fish-n-chips",
+          "name": "Fish n’ Chips",
+          "description": "Fisk, pommes frites, dressing, salat, rødløk, agurk og tomat",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "biffsalat",
+          "name": "Biffsalat",
+          "description": "Biff, salat, tomat, agurk, løk og mais",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kyllingsalat",
+          "name": "Kyllingsalat",
+          "description": "Kylling, salat, tomat, agurk, løk og mais",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "kebab",
+      "name": "Kebab og pita",
+      "intro": "Rullekebab finnes i liten og stor.",
+      "items": [
+        {
+          "id": "rullekebab-biff",
+          "name": "Rullekebab biff",
+          "description": "Marinert biffkjøtt, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 159
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "featured": true,
+          "available": true
+        },
+        {
+          "id": "rullekebab-kylling",
+          "name": "Rullekebab kylling",
+          "description": "Marinert kylling, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "rullekebab-lam",
+          "name": "Rullekebab lam",
+          "description": "Marinert lam, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "rullekebab-doner",
+          "name": "Rullekebab døner",
+          "description": "Marinert døner, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "gyroskebab",
+          "name": "Gyroskebab",
+          "description": "Gyroskjøtt, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "mix-kebab",
+          "name": "Mix kebab",
+          "description": "Biff og kylling, salat og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 169
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 209
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "rullefalafel",
+          "name": "Rullefalafel",
+          "description": "Marinert falafel, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "vegetar"
+          ],
+          "available": true
+        },
+        {
+          "id": "vegetarkebab",
+          "name": "Vegetarkebab",
+          "description": "Salat, tomat, agurk, løk, mais og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 149
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 179
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "vegetar"
+          ],
+          "available": true
+        },
+        {
+          "id": "pitakebab-biff",
+          "name": "Pitakebab biff",
+          "description": "Marinert biff, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pitakebab-kylling",
+          "name": "Pitakebab kylling",
+          "description": "Marinert kylling, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pitakebab-lam",
+          "name": "Pitakebab lam",
+          "description": "Marinert lam, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pitakebab-doner",
+          "name": "Pitakebab døner",
+          "description": "Marinert døner, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 189
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "pita-falafel",
+          "name": "Pita falafel",
+          "description": "Marinert falafel, salat, tomat, agurk, løk og hvitløksdressing",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 179
+            }
+          ],
+          "allergens": [],
+          "tags": [
+            "vegetar"
+          ],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "items": [
+        {
+          "id": "lasagne",
+          "name": "Lasagne",
+          "description": "Gratinert pasta med kjøtt- og ostesaus, salat og brød",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "ovnsbakt-tortellini",
+          "name": "Ovnsbakt tortellini",
+          "description": "Gratinert tortellini med kjøtt- og fløtesaus, ost, salat og brød",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 199
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "barn",
+      "name": "Barnemeny",
+      "items": [
+        {
+          "id": "barnepizza-med-kjottdeig",
+          "name": "Barnepizza med kjøttdeig",
+          "description": "Tomatsaus, ost, kjøttdeig",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 119
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "barnepizza-med-skinke",
+          "name": "Barnepizza med skinke",
+          "description": "Tomatsaus, ost, skinke",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 119
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "barneburger",
+          "name": "Barneburger",
+          "description": "Hamburger med pommes frites",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 119
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "barnepolse",
+          "name": "Barnepølse",
+          "description": "Pølse med pommes frites",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 119
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "nuggets",
+          "name": "Nuggets",
+          "description": "Nuggets med pommes frites",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 119
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "drikke",
+      "name": "Drikke",
+      "items": [
+        {
+          "id": "brus-0-5-l",
+          "name": "Brus 0,5 l",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 39
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "brus-1-5-l",
+          "name": "Brus 1,5 l",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 59
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "iste",
+          "name": "Iste",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 39
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "vann",
+          "name": "Vann",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 30
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "kuli-juice",
+          "name": "Kuli juice",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 30
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "ekstra",
+      "name": "Ekstra",
+      "intro": "Tillegg til pizza og grill, liten eller stor.",
+      "items": [
+        {
+          "id": "ekstra-kjott",
+          "name": "Ekstra kjøtt",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 19
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 29
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "ekstra-gronnsaker",
+          "name": "Ekstra grønnsaker",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 19
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 29
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "ekstra-ost",
+          "name": "Ekstra ost",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 19
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 29
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "dobbel-bunn",
+          "name": "Dobbel bunn",
+          "sizes": [
+            {
+              "id": "liten",
+              "label": "Liten",
+              "price": 19
+            },
+            {
+              "id": "stor",
+              "label": "Stor",
+              "price": 29
+            }
+          ],
+          "allergens": [],
+          "available": true
+        },
+        {
+          "id": "hvitloksaus",
+          "name": "Hvitløksaus",
+          "sizes": [
+            {
+              "id": "normal",
+              "label": "",
+              "price": 35
+            }
+          ],
+          "allergens": [],
+          "available": true
+        }
+      ]
+    }
+  ]
+}
